@@ -1,0 +1,152 @@
+import java.io.*; 
+import java.util.*;
+import java.sql.*;
+
+class myproject
+{
+  public static void AddData()
+    {
+        try{
+ Class.forName("com.mysql.cj.jdbc.Driver");
+       Connection myconnection = DriverManager.getConnection(
+       "jdbc:mysql://localhost:3306/userdb", "root", "Mysql");
+
+  Scanner s = new Scanner(System.in);
+
+   System.out.print("Enter User ID: ");
+    int userid = s.nextInt();
+
+    System.out.print("Enter User Name: ");
+     String username = s.next();
+
+   System.out.print("Enter User Password: ");
+        String userpassword = s.next();
+
+  String insert_data =
+   "INSERT INTO userlogin VALUES ("+userid+", '"+username+"', '"+userpassword+"')";
+
+ Statement stmt = myconnection.createStatement();
+  stmt.executeUpdate(insert_data);
+
+    ResultSet rs = stmt.executeQuery("SELECT * FROM userlogin");
+  System.out.println("----- Updated Database -----");
+
+            while(rs.next()){
+                System.out.println(rs.getInt(1)+" "+rs.getString(2)+" "+rs.getString(3));
+            }
+
+            myconnection.close();
+        }
+        catch(Exception e){
+            System.out.println(e);
+        }
+    }
+
+    public static void DisplayData()
+    {
+        try{
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection conn = DriverManager.getConnection(
+                "jdbc:mysql://localhost:3306/userdb", "root", "Mysql");
+
+            Statement stmt = conn.createStatement();
+            ResultSet rs = stmt.executeQuery("SELECT * FROM userlogin");
+
+            System.out.println("----- Database Data -----");
+            while(rs.next()){
+                System.out.println(rs.getInt(1)+" "+rs.getString(2)+" "+rs.getString(3));
+            }
+
+            conn.close();
+        }
+        catch(Exception e){
+            System.out.println(e);
+        }
+    }
+
+    public static void DeleteData()
+    {
+        try{
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection conn = DriverManager.getConnection(
+                "jdbc:mysql://localhost:3306/userdb", "root", "Mysql");
+
+            Scanner s = new Scanner(System.in);
+            System.out.print("Enter User ID to delete: ");
+            int id = s.nextInt();
+
+            Statement stmt = conn.createStatement();
+            stmt.executeUpdate("DELETE FROM userlogin WHERE userid="+id);
+
+            ResultSet rs = stmt.executeQuery("SELECT * FROM userlogin");
+            System.out.println("----- Updated Database -----");
+
+            while(rs.next()){
+                System.out.println(rs.getInt(1)+" "+rs.getString(2)+" "+rs.getString(3));
+            }
+
+            conn.close();
+        }
+        catch(Exception e){
+            System.out.println(e);
+        }
+    }
+
+    public static void ModifyData()
+    {
+        try{
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection conn = DriverManager.getConnection(
+                "jdbc:mysql://localhost:3306/userdb", "root", "Mysql");
+
+            Scanner s = new Scanner(System.in);
+
+            System.out.print("Enter User ID: ");
+            int id = s.nextInt();
+
+            System.out.print("Enter New Name: ");
+            String name = s.next();
+
+            System.out.print("Enter New Password: ");
+            String pass = s.next();
+
+            Statement stmt = conn.createStatement();
+            stmt.executeUpdate(
+                "UPDATE userlogin SET username='"+name+"', userpassword='"+pass+"' WHERE userid="+id);
+
+            ResultSet rs = stmt.executeQuery("SELECT * FROM userlogin");
+            System.out.println("----- Updated Database -----");
+
+            while(rs.next()){
+                System.out.println(rs.getInt(1)+" "+rs.getString(2)+" "+rs.getString(3));
+            }
+
+            conn.close();
+        }
+        catch(Exception e){
+            System.out.println(e);
+        }
+    }
+}
+
+class curd
+{
+    public static void main(String[] args) 
+    {
+        Scanner s = new Scanner(System.in);
+        while(true)
+        {
+            System.out.println("1-Add  2-Display  3-Delete  4-Update  5-Exit");
+            int choice = s.nextInt();
+
+            switch(choice){
+                case 1: myproject.AddData(); break;
+                case 2: myproject.DisplayData(); break;
+                case 3: myproject.DeleteData(); break;
+                case 4: myproject.ModifyData(); break;
+                case 5: System.exit(0);
+                default: System.out.println("Invalid Choice");
+            }
+        }
+    }
+}
